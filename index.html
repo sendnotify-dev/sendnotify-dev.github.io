@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SendNotify — Transactional SMS API for small businesses</title>
+<meta name="description" content="SendNotify is a simple transactional SMS service for small businesses in Italy: appointment reminders, order updates and notice-ready alerts. Opt-in only, no marketing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 11h16v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-9Zm0 0 8 6 8-6' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+  --bg:#ffffff; --bg-2:#f8fafc; --brand:#0b5cff; --brand-ink:#0a4ad1;
+  --accent:#7dd3fc; --ok:#10b981; --radius:14px;
+  --shadow:0 1px 2px rgba(15,23,42,.06), 0 12px 32px -12px rgba(15,23,42,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,54px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:750}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.lead{font-size:clamp(17px,2vw,19px);color:var(--ink-2)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.brand svg{display:block}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--ink-2)}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--brand)}
+.navlinks .cta{color:#fff;background:var(--ink);padding:9px 16px;border-radius:999px;font-weight:600}
+.navlinks .cta:hover{color:#fff;background:var(--brand)}
+@media(max-width:760px){.navlinks a:not(.cta){display:none}}
+
+/* hero */
+.hero{padding:76px 0 64px;background:
+  radial-gradient(900px 380px at 78% -8%,rgba(11,92,255,.10),transparent 70%),
+  radial-gradient(600px 300px at 6% 0%,rgba(125,211,252,.20),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.hero h1{margin:20px 0 18px}
+.hero .lead{max-width:33em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:650;font-size:15px;
+  padding:13px 22px;border-radius:12px;border:1px solid transparent;transition:.15s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -10px rgba(11,92,255,.7)}
+.btn-primary:hover{background:var(--brand-ink)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:#cbd5e1}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:13.5px;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:7px}
+.tick{color:var(--ok);font-weight:800}
+
+/* phone + code */
+.stack{display:grid;gap:18px}
+.phone{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);max-width:380px;justify-self:end;width:100%}
+.phone-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.sender{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.phone-top b{font-size:14.5px}
+.phone-top small{display:block;color:var(--muted);font-size:12px}
+.bubble{background:#eef4ff;border:1px solid #dbe6ff;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.bubble small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.codecard{background:var(--ink);color:#e2e8f0;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);max-width:380px;justify-self:end;width:100%;font-size:13.5px}
+.codecard .bar{display:flex;gap:6px;margin-bottom:14px}
+.codecard .bar i{width:9px;height:9px;border-radius:50%;background:#475569;display:block}
+pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.k{color:#7dd3fc}.s{color:#86efac}.c{color:#94a3b8}
+
+/* sections */
+section{padding:76px 0}
+.section-head{max-width:44em;margin-bottom:40px}
+.section-head h2{margin:10px 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.15s}
+.card:hover{border-color:#cbd5e1;box-shadow:0 12px 30px -18px rgba(15,23,42,.35)}
+.card h3{margin-bottom:8px}
+.card p{color:var(--ink-2);font-size:15px}
+.ico{width:38px;height:38px;border-radius:10px;background:#eef4ff;color:var(--brand);display:grid;place-items:center;margin-bottom:16px;font-size:18px}
+.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.steps::before{content:"";position:absolute;top:17px;left:20px;right:20px;height:2px;background:#dbe6ff}
+.step{position:relative}
+.num{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1;margin:0 0 20px;
+  box-shadow:0 0 0 7px var(--bg-2)}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--ink-2);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:30px}.steps::before{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{font-size:14px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px}
+.samples{display:grid;gap:12px;margin-top:8px}
+.sample{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink-2)}
+.sample b{color:var(--ink)}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:650;font-size:15.5px}
+details p{margin-top:12px;color:var(--ink-2);font-size:15px}
+.cta-band{background:var(--ink);color:#fff;border-radius:20px;padding:44px;display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta-band h2{color:#fff;max-width:22em}
+.cta-band p{color:#cbd5e1;margin-top:12px;max-width:32em}
+.cta-band .btn-ghost{background:#fff}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;gap:20px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--brand)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f172a"/><path d="M8 11h16v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-9Zm0 0 8 6 8-6" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linejoin="round"/></svg>
+      SendNotify
+    </a>
+    <nav class="navlinks">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/sendnotify-dev/sendnotify-app">Docs</a>
+      <a class="cta" href="mailto:damian.sokolowski.dev@gmail.com?subject=SendNotify%20API%20access">Get API access</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> Private preview &middot; Italy</span>
+      <h1>Transactional SMS, handled properly.</h1>
+      <p class="lead">SendNotify is a small, reliable SMS API for shops, clinics and local businesses. Send appointment reminders, order updates and notice-ready alerts to customers who asked for them &mdash; nothing else.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:damian.sokolowski.dev@gmail.com?subject=SendNotify%20API%20access">Request API access</a>
+        <a class="btn btn-ghost" href="https://github.com/sendnotify-dev/sendnotify-app">View the project &rarr;</a>
+      </div>
+      <div class="trust">
+        <span><b class="tick">✓</b> Opt-in recipients only</span>
+        <span><b class="tick">✓</b> Reply STOP to opt out</span>
+        <span><b class="tick">✓</b> No marketing, ever</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="phone">
+        <div class="phone-top">
+          <span class="sender">SN</span>
+          <div><b>SendNotify</b><small>Today &middot; 09:14</small></div>
+        </div>
+        <div class="bubble">
+          Hi Marco, your order #1042 is ready for pickup at our shop.<br>Reply STOP to opt out.
+          <small>Delivered &middot; transactional</small>
+        </div>
+      </div>
+      <div class="codecard">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c">POST</span> <span class="k">/v1/messages</span>
+{
+  <span class="k">"to"</span>: <span class="s">"+39 333 000 0000"</span>,
+  <span class="k">"template"</span>: <span class="s">"notice_ready"</span>,
+  <span class="k">"data"</span>: { <span class="k">"name"</span>: <span class="s">"Marco"</span> }
+}</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="product">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What it does</span>
+      <h2>One job, done well.</h2>
+      <p class="lead">SendNotify delivers short transactional messages on behalf of the business that collected the phone number. Each recipient opts in with a consent checkbox and can leave at any time.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico">⏰</div>
+        <h3>Appointment reminders</h3>
+        <p>Reduce no-shows with a message sent a day before the appointment.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📦</div>
+        <h3>Order &amp; pickup updates</h3>
+        <p>Tell the customer when the order arrived or is ready to collect.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📄</div>
+        <h3>Document ready notices</h3>
+        <p>&ldquo;Your document is ready&rdquo; alerts for offices, studios and local services.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔌</div>
+        <h3>Simple REST API</h3>
+        <p>One JSON call to send a message. Delivery status comes back on your webhook.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🇮🇹</div>
+        <h3>Italy only</h3>
+        <p>Italian numbers, European delivery, low volume and high delivery rate.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✅</div>
+        <h3>Compliant by design</h3>
+        <p>Opt-in only, STOP opt-out on every message, no marketing in the same pipe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From consent to delivery in three steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Your customer opts in</h3>
+        <p>They leave their number and tick the consent box in your shop, on your site or at the desk.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>You call the API</h3>
+        <p>Send a template and the customer's name. We handle routing, formatting and delivery receipts.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>They get the message</h3>
+        <p>An SMS with your business name and a STOP instruction, delivered in seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2" style="align-items:start">
+    <div>
+      <span class="eyebrow">Who it is for</span>
+      <h2 style="margin:10px 0 16px">Built for businesses with a counter, not a call centre.</h2>
+      <p class="lead">Shops, clinics, dental studios, repair labs, driving schools, estate agents and public-facing offices that send a few dozen messages a week.</p>
+      <div class="chips">
+        <span class="chip">Shops</span>
+        <span class="chip">Clinics</span>
+        <span class="chip">Studios</span>
+        <span class="chip">Local services</span>
+        <span class="chip">Offices</span>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Example messages</span>
+      <div class="samples" style="margin-top:16px">
+        <div class="sample"><b>Reminder:</b> Hi Marco, this is a reminder for your appointment tomorrow at 10:30. Reply STOP to opt out.</div>
+        <div class="sample"><b>Pickup:</b> Hi Marco, your order #1042 is ready for pickup. Reply STOP to opt out.</div>
+        <div class="sample"><b>Document:</b> Hi Marco, your document is ready at the desk. Reply STOP to opt out.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap" style="max-width:840px">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions reviewers and customers ask.</h2>
+    </div>
+    <details open>
+      <summary>Is this marketing or bulk SMS?</summary>
+      <p>No. SendNotify only sends transactional messages the recipient asked for: reminders, order updates and notices. Nothing promotional.</p>
+    </details>
+    <details>
+      <summary>How do recipients give consent?</summary>
+      <p>The business collects the phone number together with an explicit consent checkbox. The number is used only to send the messages the customer requested.</p>
+    </details>
+    <details>
+      <summary>How does someone opt out?</summary>
+      <p>Every message ends with &ldquo;Reply STOP to opt out&rdquo;. Users who reply STOP are removed from the sender's list and receive no further messages.</p>
+    </details>
+    <details>
+      <summary>Which country and how many messages?</summary>
+      <p>Italy only, +39 numbers. Total volume is a few hundred messages per day across all small businesses using the service.</p>
+    </details>
+    <details>
+      <summary>Who runs SendNotify?</summary>
+      <p>SendNotify is built and operated by Damian Sokolowski, an independent developer based in Kutno, Poland. Write to <a href="mailto:damian.sokolowski.dev@gmail.com">damian.sokolowski.dev@gmail.com</a>.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Want to try SendNotify?</h2>
+        <p>API access is provided on request during the private preview. Tell us what your business sends and we'll set you up.</p>
+      </div>
+      <a class="btn btn-ghost" href="mailto:damian.sokolowski.dev@gmail.com?subject=SendNotify%20API%20access">Get API access &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 SendNotify · Damian Sokolowski · Kutno, Poland</div>
+    <nav>
+      <a href="/privacy.html">Privacy</a>
+      <a href="https://github.com/sendnotify-dev">GitHub</a>
+      <a href="https://github.com/sendnotify-dev/sendnotify-app">Source</a>
+      <a href="mailto:damian.sokolowski.dev@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
